@@ -1,0 +1,28 @@
+{
+  "name": "shopify-store-health-detective",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Read-only AI agent that audits a Shopify store's product, inventory and SEO health.",
+  "workspaces": [
+    "server",
+    "web"
+  ],
+  "scripts": {
+    "typecheck": "tsc -p server/tsconfig.json && npm run typecheck -w web",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "spike:connector": "tsx spike/connector-check.ts",
+    "audit": "tsx server/src/cli.ts",
+    "dashboard": "npm run build -w web && tsx server/src/index.ts",
+    "server": "tsx server/src/index.ts",
+    "dev:web": "npm run dev -w web"
+  },
+  "devDependencies": {
+    "@anthropic-ai/claude-agent-sdk": "^0.3.348",
+    "@types/node": "^26.6.12",
+    "tsx": "^4.23.16",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.2"
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "model": "claude-opus-5-5",
+  "products": {
+    "minDescriptionLength": 100
+  },
+  "inventory": {
+    "lowStockThreshold": 5,
+    "lowStockThresholdByProductType": {}
+  },
+  "seo": {
+    "titleLength": { "min": 30, "max": 60 },
+    "descriptionLength": { "min": 70, "max": 160 }
+  },
+  "scoring": {
+    "severityWeights": { "critical": 1, "warning": 0.4, "info": 0.1 },
+    "categoryWeights": { "products": 0.4, "inventory": 0.3, "seo": 0.3 },
+    "includeInactiveProducts": false
+  },
+  "retrieval": {
+    "pageSize": 50,
+    "maxPages": 200
+  },
+  "agent": {
+    "maxTurns": 60
+  }
+}
